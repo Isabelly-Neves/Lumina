@@ -65,23 +65,21 @@ Abra no navegador: **http://127.0.0.1:5000**
 
 ## 4. Arquitetura e organização do projeto
 
-O sistema foi desenvolvido utilizando Python com o microframework Flask, banco de dados relacional SQLite e front-end em HTML5, CSS3 e JavaScript puro (Vanilla JS):
-
 Lumina/
-├── app.py                     # Rotas Flask, controle de sessão e operações no banco SQLite
-├── furo_delicado_demo.db      # Banco de dados SQLite com registros fictícios para demonstração
-├── requirements.txt           # Dependências Python (Flask e Werkzeug)
-├── .gitignore                 # Arquivos ignorados no versionamento Git
+├── app.py                      # Rotas Flask, controle de sessão e operações no banco SQLite
+├── furo_delicado_demo.db       # Banco de dados SQLite com registros fictícios para demonstração
+├── requirements.txt            # Dependências Python (Flask e Werkzeug)
+├── .gitignore                  # Arquivos ignorados no versionamento Git
 ├── static/
 │   ├── css/
-│   │   └── style.css          # Variáveis de tema (claro/escuro/alto contraste) e layout responsivo
+│   │   └── style.css           # Variáveis de tema (claro/escuro/alto contraste) e layout responsivo
 │   ├── js/
-│   │   └── main.js            # Lógica do carrossel, acessibilidade, filtros e validação
-│   └── img/                   # Ilustrações vetoriais (SVG) com atributos alt descritivos
+│   │   └── main.js             # Lógica do carrossel, acessibilidade, filtros e validação
+│   └── img/                    # Ilustrações vetoriais (SVG) com atributos alt descritivos
 └── templates/
-    ├── base.html              # Template base (cabeçalho, painel de acessibilidade e rodapé)
-    ├── index.html             # Landing page pública (apresentação, carrossel, cartões e contato)
-    ├── login.html             # Tela de autenticação e acesso rápido ao Modo Demonstração
-    ├── painel.html            # Resumo financeiro do dia/mês e ranking de serviços
-    ├── lancamentos.html       # Histórico de movimentações com abas, busca e filtros
-    └── novo.html              # Formulário dinâmico de registro de entradas e saídas
+    ├── base.html               # Template base (cabeçalho, painel de acessibilidade e rodapé)
+    ├── index.html              # Landing page pública (apresentação, carrossel, cartões e contato)
+    ├── login.html              # Tela de autenticação e acesso rápido ao Modo Demonstração
+    ├── painel.html             # Resumo financeiro do dia/mês e ranking de serviços
+    ├── lancamentos.html        # Histórico de movimentações com abas, busca e filtros
+    └── novo.html               # Formulário dinâmico de registro de entradas e saídas
