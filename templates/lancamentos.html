@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Lançamentos e Busca — Furo Delicado{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-lancamentos">
+  <div class="container">
+    <header class="section-header header-flex">
+      <div>
+        <h1 id="titulo-lancamentos">Lançamentos Financeiros</h1>
+        <p>Filtre por tipo, categoria, forma de pagamento ou pesquise por descrição.</p>
+      </div>
+      <a href="{{ url_for('novo_lancamento') }}" class="btn btn-primary">+ Novo Lançamento</a>
+    </header>
+
+    <!-- Abas rápidas de tipo -->
+    <nav class="filter-tabs" aria-label="Filtrar por tipo de lançamento">
+      <a href="{{ url_for('lancamentos', tipo='todos', q=filtro_q, categoria=filtro_categoria, pagamento=filtro_pagamento) }}"
+         class="tab-btn {{ 'is-active' if filtro_tipo == 'todos' else '' }}">Todos</a>
+      <a href="{{ url_for('lancamentos', tipo='entrada', q=filtro_q, categoria=filtro_categoria, pagamento=filtro_pagamento) }}"
+         class="tab-btn {{ 'is-active' if filtro_tipo == 'entrada' else '' }}">↑ Entradas</a>
+      <a href="{{ url_for('lancamentos', tipo='saida', q=filtro_q, categoria=filtro_categoria, pagamento=filtro_pagamento) }}"
+         class="tab-btn {{ 'is-active' if filtro_tipo == 'saida' else '' }}">↓ Saídas</a>
+    </nav>
+
+    <!-- Barra de pesquisa e filtros -->
+    <form method="GET" action="{{ url_for('lancamentos') }}" class="card filter-form">
+      <input type="hidden" name="tipo" value="{{ filtro_tipo }}">
+      <div class="filter-grid">
+        <div class="form-group">
+          <label for="busca-q">Pesquisar descrição</label>
+          <input type="search" id="busca-q" name="q" value="{{ filtro_q }}" placeholder="Ex.: Hélix, nariz, joia, agulha...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-cat">Categoria</label>
+          <select id="filtro-cat" name="categoria">
+            <option value="">Todas as categorias</option>
+            {% for cat in categorias %}
+              <option value="{{ cat }}" {{ 'selected' if filtro_categoria == cat else '' }}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-pag">Forma de pagamento</label>
+          <select id="filtro-pag" name="pagamento">
+            <option value="">Todas</option>
+            {% for pg in ['Pix', 'Dinheiro', 'Cartão Débito', 'Cartão Crédito'] %}
+              <option value="{{ pg }}" {{ 'selected' if filtro_pagamento == pg else '' }}>{{ pg }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary btn-sm">Aplicar Filtros</button>
+        <a href="{{ url_for('lancamentos') }}" class="btn btn-outline btn-sm">Limpar</a>
+      </div>
+    </form>
+
+    <!-- Lista de resultados -->
+    <div class="lancamentos-list mt-2">
+      {% if itens %}
+        {% for item in itens %}
+        <article class="card lancamento-item">
+          <div class="lancamento-info">
+            <span class="badge">{{ item['categoria'] }}{% if item['detalhe'] %} · {{ item['detalhe'] }}{% endif %}</span>
+            <h3>{{ item['descricao'] }}</h3>
+            <p class="meta-text">{{ item['data'] | data_br }} • {{ item['forma_pagamento'] }}
+              {% if item['parcelas'] > 1 %}em {{ item['parcelas'] }}x de {{ (item['valor_bruto'] / item['parcelas']) | brl }}{% endif %}
+              {% if item['taxa_percentual'] > 0 %}
+                (Bruto: {{ item['valor_bruto'] | brl }} | Taxa: {{ item['taxa_percentual'] }}%)
+              {% endif %}
+            </p>
+          </div>
+          <div class="lancamento-valor">
+            {% if item['tipo'] == 'entrada' %}
+              <strong class="status-pos">↑ + {{ item['valor_liquido'] | brl }}</strong>
+            {% else %}
+              <strong class="status-neg">↓ − {{ item['valor_liquido'] | brl }}</strong>
+            {% endif %}
+          </div>
+          <div class="lancamento-acoes">
+            <a href="{{ url_for('editar_lancamento', lid=item['id']) }}" class="btn btn-outline btn-sm"
+               aria-label="Editar lançamento: {{ item['descricao'] }}">Editar</a>
+            <a href="{{ url_for('excluir_lancamento', lid=item['id']) }}" class="btn btn-danger btn-sm"
+               aria-label="Apagar lançamento: {{ item['descricao'] }}">Apagar</a>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div class="card">
+          <p>Nenhum lançamento encontrado com os filtros selecionados.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

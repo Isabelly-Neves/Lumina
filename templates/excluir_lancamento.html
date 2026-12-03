@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Apagar Lançamento — Lumina{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-excluir">
+  <div class="container contact-wrapper">
+    <header class="section-header">
+      <h1 id="titulo-excluir">Apagar este lançamento?</h1>
+      <p>Esta ação não pode ser desfeita.</p>
+    </header>
+
+    <div class="card">
+      <span class="badge">{{ item['categoria'] }}{% if item['detalhe'] %} · {{ item['detalhe'] }}{% endif %}</span>
+      <h2>{{ item['descricao'] }}</h2>
+      <p class="meta-text">{{ item['data'] | data_br }} • {{ item['forma_pagamento'] }}</p>
+      <p>
+        {% if item['tipo'] == 'entrada' %}
+          <strong class="status-pos">↑ Entrada + {{ item['valor_liquido'] | brl }}</strong>
+        {% else %}
+          <strong class="status-neg">↓ Saída − {{ item['valor_liquido'] | brl }}</strong>
+        {% endif %}
+      </p>
+
+      <form method="POST" action="{{ url_for('excluir_lancamento', lid=item['id']) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <div class="form-actions">
+          <button type="submit" class="btn btn-danger-solid">Sim, apagar</button>
+          <a href="{{ url_for('lancamentos') }}" class="btn btn-outline">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

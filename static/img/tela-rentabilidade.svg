@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Ilustração do ranking de retorno por serviço">
+  <rect width="600" height="360" rx="16" fill="#FAF6F1" stroke="#D8C9B8" stroke-width="2"/>
+  <rect x="24" y="24" width="552" height="52" rx="10" fill="#6E481B"/>
+  <text x="44" y="56" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Serviços com Maior Retorno Líquido</text>
+  <rect x="24" y="96" width="552" height="236" rx="12" fill="#FFFFFF" stroke="#D8C9B8"/>
+  <text x="44" y="136" fill="#261B15" font-family="sans-serif" font-size="16" font-weight="bold">1. Evento Parceria Joias — + R$ 598,30</text>
+  <rect x="44" y="148" width="460" height="14" rx="7" fill="#6E481B"/>
+  <text x="44" y="196" fill="#261B15" font-family="sans-serif" font-size="16" font-weight="bold">2. Lobuloplastia Não Cirúrgica — + R$ 450,00</text>
+  <rect x="44" y="208" width="350" height="14" rx="7" fill="#7D3D38"/>
+  <text x="44" y="256" fill="#261B15" font-family="sans-serif" font-size="16" font-weight="bold">3. Perfuração Zero Dor — + R$ 389,32</text>
+  <rect x="44" y="268" width="300" height="14" rx="7" fill="#1B5E3A"/>
+</svg>

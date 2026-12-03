@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campos_item, campos_pagamento with context %}
+{% block title %}Novo Lançamento — Lumina{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-novo">
+  <div class="container contact-wrapper">
+    <header class="section-header">
+      <h1 id="titulo-novo">Registrar Movimentação</h1>
+      <p>Preenchimento rápido otimizado para celular. Você pode adicionar mais de um serviço no mesmo atendimento.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('novo_lancamento') }}" class="card form-card">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="lanc-tipo">Tipo de movimentação</label>
+        <select id="lanc-tipo" name="tipo">
+          <option value="entrada" {{ 'selected' if form.get('tipo') != 'saida' else '' }}>↑ Entrada (Atendimento / Venda)</option>
+          <option value="saida" {{ 'selected' if form.get('tipo') == 'saida' else '' }}>↓ Saída (Despesa / Compra / Comissão)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="lanc-data">Data</label>
+        <input type="date" id="lanc-data" name="data" value="{{ form.get('data', hoje) }}" required>
+      </div>
+
+      <div id="lista-itens">
+        {% for item in itens_form %}
+          {{ campos_item(loop.index, item) }}
+        {% endfor %}
+      </div>
+
+      <button type="button" id="btn-add-item" class="btn btn-outline btn-block mb-1">+ Adicionar outro serviço na mesma visita</button>
+
+      {{ campos_pagamento(form) }}
+
+      <button type="submit" class="btn btn-primary btn-block">Salvar Lançamento</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

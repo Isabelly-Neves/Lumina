@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Entrar — Furo Delicado{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-login">
+  <div class="container contact-wrapper">
+    <header class="section-header">
+      <h1 id="titulo-login">Acesso ao Sistema</h1>
+      <p>Entre com sua conta do studio ou utilize o Modo Demonstração para explorar com dados fictícios.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('login') }}" class="card form-card">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="login-usuario">Usuário</label>
+        <input type="text" id="login-usuario" name="usuario" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" name="senha" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Entrar na conta</button>
+    </form>
+
+    <div class="card demo-box">
+      <h2>Acesso para Avaliação (Modo Demonstração)</h2>
+      <p>Para preservar o sigilo financeiro real do studio, o botão abaixo entra automaticamente em uma conta de teste com lançamentos fictícios (usuário: <strong>demo</strong> / senha: <strong>demo123</strong>).</p>
+      <form method="POST" action="{{ url_for('entrar_demo') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline btn-block">Entrar no Modo Demonstração</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

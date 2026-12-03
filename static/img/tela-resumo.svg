@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Ilustração do painel financeiro">
+  <rect width="600" height="360" rx="16" fill="#FAF6F1" stroke="#D8C9B8" stroke-width="2"/>
+  <rect x="24" y="24" width="552" height="52" rx="10" fill="#6E481B"/>
+  <text x="44" y="56" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Furo Delicado — Resumo do Dia</text>
+  <rect x="24" y="96" width="172" height="110" rx="12" fill="#FFFFFF" stroke="#D8C9B8"/>
+  <text x="40" y="126" fill="#5C473C" font-family="sans-serif" font-size="14">Entradas</text>
+  <text x="40" y="166" fill="#1B5E3A" font-family="sans-serif" font-size="22" font-weight="bold">↑ + R$ 413,70</text>
+  <rect x="214" y="96" width="172" height="110" rx="12" fill="#FFFFFF" stroke="#D8C9B8"/>
+  <text x="230" y="126" fill="#5C473C" font-family="sans-serif" font-size="14">Saídas</text>
+  <text x="230" y="166" fill="#9E1C28" font-family="sans-serif" font-size="22" font-weight="bold">↓ − R$ 65,00</text>
+  <rect x="404" y="96" width="172" height="110" rx="12" fill="#FFFFFF" stroke="#D8C9B8"/>
+  <text x="420" y="126" fill="#5C473C" font-family="sans-serif" font-size="14">Lucro Líquido</text>
+  <text x="420" y="166" fill="#1B5E3A" font-family="sans-serif" font-size="22" font-weight="bold">↑ + R$ 348,70</text>
+  <rect x="24" y="226" width="552" height="106" rx="12" fill="#F1E7DC"/>
+  <text x="44" y="260" fill="#261B15" font-family="sans-serif" font-size="16" font-weight="bold">Fechamento rápido no celular</text>
+  <text x="44" y="290" fill="#5C473C" font-family="sans-serif" font-size="14">Indicadores com ícones e sinais matemáticos (+ / −) para leitura acessível.</text>
+</svg>

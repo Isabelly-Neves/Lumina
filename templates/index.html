@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Lumina — Controle Financeiro para Studio de Perfuração{% endblock %}
+
+{% block content %}
+<section class="hero-section" aria-labelledby="hero-titulo">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Feito sob medida para o dia a dia do studio</p>
+      <h1 id="hero-titulo">Do caderno ao controle financeiro claro, direto do celular.</h1>
+      <p class="hero-lead">
+        O <strong>Lumina</strong> organiza entradas, saídas, taxas da maquininha e comissões em segundos
+        ao fim do expediente — sem planilhas complexas e com visibilidade real do lucro.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Acessar Sistema / Demonstração</a>
+        <a href="#telas" class="btn btn-outline">Conhecer as Telas</a>
+      </div>
+    </div>
+
+    <aside class="hero-highlight card" aria-label="Resumo de benefícios">
+      <h2>Por que abandonar o caderno?</h2>
+      <ul class="check-list">
+        <li><strong>Zero esquecimento:</strong> registro rápido no iPhone logo após fechar o studio.</li>
+        <li><strong>Cálculo automático:</strong> desconto real das taxas de cartão e comissão semanal.</li>
+        <li><strong>Múltiplos serviços:</strong> lance perfuração, joia e atualização em um único atendimento.</li>
+        <li><strong>Clareza de lucro:</strong> saiba exatamente quais procedimentos dão mais retorno.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="telas" class="section-block section-subtle" aria-labelledby="titulo-carrossel">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="titulo-carrossel">Conheça o sistema por dentro</h2>
+      <p>Navegue pelas telas principais do aplicativo usando os botões ou as setas do teclado.</p>
+    </header>
+
+    <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Telas do sistema Furo Delicado">
+      <div class="carousel-controls-top">
+        <button type="button" id="carousel-prev" class="btn btn-outline btn-sm" aria-label="Slide anterior">← Anterior</button>
+        <button type="button" id="carousel-pause" class="btn btn-outline btn-sm" aria-pressed="false">Pausar apresentação</button>
+        <button type="button" id="carousel-next" class="btn btn-outline btn-sm" aria-label="Próximo slide">Próximo →</button>
+      </div>
+
+      <div class="carousel-track" id="carousel-track">
+        <article class="carousel-slide is-active" aria-hidden="false" data-slide="0">
+          <div class="slide-media">
+            <img src="{{ url_for('static', filename='img/tela-resumo.svg') }}"
+                 alt="Tela de resumo financeiro mostrando cartões de entradas, saídas e lucro líquido do dia e do mês com sinais de mais e menos.">
+          </div>
+          <div class="slide-body">
+            <span class="badge">Tela 1 de 4</span>
+            <h3>Resumo Financeiro Instantâneo</h3>
+            <p>Visualize quanto entrou, quanto saiu e o lucro real do dia e do mês com indicadores claros (ícones e sinais +/−) e leitura confortável no celular.</p>
+          </div>
+        </article>
+
+        <article class="carousel-slide" aria-hidden="true" data-slide="1">
+          <div class="slide-media">
+            <img src="{{ url_for('static', filename='img/tela-lancamento.svg') }}"
+                 alt="Formulário móvel de novo lançamento permitindo selecionar múltiplos serviços na mesma visita e forma de pagamento Pix, dinheiro ou cartão.">
+          </div>
+          <div class="slide-body">
+            <span class="badge">Tela 2 de 4</span>
+            <h3>Lançamento Rápido Multi-serviços</h3>
+            <p>Registre em poucos toques atendimentos com mais de um procedimento (ex.: perfuração + venda de joia), aplicando automaticamente a taxa da maquininha.</p>
+          </div>
+        </article>
+
+        <article class="carousel-slide" aria-hidden="true" data-slide="2">
+          <div class="slide-media">
+            <img src="{{ url_for('static', filename='img/tela-rentabilidade.svg') }}"
+                 alt="Painel comparativo de retorno por serviço destacando perfuração, venda de joias e lobuloplastia.">
+          </div>
+          <div class="slide-body">
+            <span class="badge">Tela 3 de 4</span>
+            <h3>Serviços com Maior Retorno</h3>
+            <p>Descubra quais serviços geram maior margem líquida para orientar compras de joias e campanhas de anúncios patrocinados.</p>
+          </div>
+        </article>
+
+        <article class="carousel-slide" aria-hidden="true" data-slide="3">
+          <div class="slide-media">
+            <img src="{{ url_for('static', filename='img/tela-filtros.svg') }}"
+                 alt="Tela de histórico de lançamentos com barra de busca e filtros por período, categoria e forma de pagamento.">
+          </div>
+          <div class="slide-body">
+            <span class="badge">Tela 4 de 4</span>
+            <h3>Busca e Filtros Inteligentes</h3>
+            <p>Consulte qualquer movimentação por período, categoria (descartáveis, joias, funcionária, água/luz) ou meio de pagamento em segundos.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-dots" role="tablist" aria-label="Selecionar slide">
+        <button type="button" class="dot is-active" role="tab" aria-selected="true" aria-label="Ir para slide 1" data-target="0">1</button>
+        <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Ir para slide 2" data-target="1">2</button>
+        <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Ir para slide 3" data-target="2">3</button>
+        <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Ir para slide 4" data-target="3">4</button>
+      </div>
+      <p id="carousel-status" class="sr-only" aria-live="polite">Exibindo slide 1 de 4</p>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" class="section-block" aria-labelledby="titulo-recursos">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="titulo-recursos">Recursos pensados para a rotina do studio</h2>
+      <p>Cada funcionalidade resolve uma dificuldade real identificada na operação diária.</p>
+    </header>
+
+    <div class="cards-grid">
+      <article class="card feature-card">
+        <h3>Controle de Entradas Detalhado</h3>
+        <p>Separe perfurações, lobuloplastia, venda de joias, atualizações e eventos em parceria, registrando múltiplos itens por cliente.</p>
+      </article>
+      <article class="card feature-card">
+        <h3>Gestão Completa de Saídas</h3>
+        <p>Acompanhe gastos com material descartável, reposição de joias, recepção, anúncios, contas fixas e pagamento semanal + comissão da funcionária.</p>
+      </article>
+      <article class="card feature-card">
+        <h3>Design Mobile-First e Acessível</h3>
+        <p>Botões amplos para uso com uma mão no iPhone, teclado numérico automático, tema escuro para fechamento noturno e alto contraste WCAG AAA.</p>
+      </article>
+      <article class="card feature-card">
+        <h3>Segurança e Privacidade</h3>
+        <p>Acesso protegido por autenticação com senha criptografada, mantendo os dados financeiros reais do negócio sigilosos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="section-block section-subtle" aria-labelledby="titulo-contato">
+  <div class="container contact-wrapper">
+    <header class="section-header">
+      <h2 id="titulo-contato">Contato e Suporte</h2>
+      <p>Tem dúvidas sobre o sistema ou deseja solicitar suporte técnico? Envie sua mensagem.</p>
+    </header>
+
+    <form id="form-contato" class="card form-card" novalidate>
+      <div class="form-group">
+        <label for="contato-nome">Nome completo <span aria-hidden="true">*</span></label>
+        <input type="text" id="contato-nome" name="nome" required aria-required="true" aria-describedby="erro-nome" autocomplete="name">
+        <span id="erro-nome" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="contato-email">E-mail para retorno <span aria-hidden="true">*</span></label>
+        <input type="email" id="contato-email" name="email" required aria-required="true" aria-describedby="erro-email" autocomplete="email">
+        <span id="erro-email" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="contato-assunto">Assunto <span aria-hidden="true">*</span></label>
+        <select id="contato-assunto" name="assunto" required aria-required="true" aria-describedby="erro-assunto">
+          <option value="">Selecione uma opção</option>
+          <option value="duvida">Dúvida sobre uso no celular</option>
+          <option value="suporte">Suporte técnico / Backup</option>
+          <option value="sugestao">Sugestão de melhoria</option>
+        </select>
+        <span id="erro-assunto" class="field-error" role="alert"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="contato-mensagem">Mensagem <span aria-hidden="true">*</span></label>
+        <textarea id="contato-mensagem" name="mensagem" rows="4" required aria-required="true" aria-describedby="erro-mensagem"></textarea>
+        <span id="erro-mensagem" class="field-error" role="alert"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Enviar mensagem</button>
+      <div id="contato-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

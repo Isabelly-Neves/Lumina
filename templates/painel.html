@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Resumo Financeiro — Furo Delicado{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-painel">
+  <div class="container">
+    <header class="section-header header-flex">
+      <div>
+        <h1 id="titulo-painel">Resumo Financeiro</h1>
+        <p>{% if eh_mes_atual %}Visão rápida do caixa hoje e acumulado no mês atual.{% else %}Resumo de {{ nome_mes }}.{% endif %}</p>
+      </div>
+      <a href="{{ url_for('novo_lancamento') }}" class="btn btn-primary">+ Novo Lançamento</a>
+    </header>
+
+    <!-- Navegação entre os meses -->
+    <nav class="mes-nav" aria-label="Navegar entre os meses">
+      {% if mes_anterior %}
+        <a class="btn btn-outline btn-sm" href="{{ url_for('painel', mes=mes_anterior) }}"
+           aria-label="Ver {{ nome_anterior }}">← {{ nome_anterior }}</a>
+      {% else %}
+        <span class="btn btn-outline btn-sm btn-desativado" aria-disabled="true">← Sem meses anteriores</span>
+      {% endif %}
+
+      <strong class="mes-nav__titulo" aria-live="polite">{{ nome_mes }}</strong>
+
+      {% if mes_seguinte %}
+        <a class="btn btn-outline btn-sm" href="{{ url_for('painel', mes=mes_seguinte) }}"
+           aria-label="Ver {{ nome_seguinte }}">{{ nome_seguinte }} →</a>
+      {% else %}
+        <span class="btn btn-outline btn-sm btn-desativado" aria-disabled="true">Este é o mês atual</span>
+      {% endif %}
+    </nav>
+    {% if not eh_mes_atual %}
+      <p><a href="{{ url_for('painel') }}">Voltar ao mês atual</a></p>
+    {% endif %}
+
+    {% if eh_mes_atual %}
+    <h2>Movimentação de Hoje</h2>
+    <div class="summary-grid">
+      <article class="card metric-card">
+        <span class="metric-label">Entradas Hoje</span>
+        <strong class="metric-value status-pos" aria-label="Entrada de {{ ent_dia | brl }}">
+          <span aria-hidden="true">↑ +</span> {{ ent_dia | brl }}
+        </strong>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Saídas Hoje</span>
+        <strong class="metric-value status-neg" aria-label="Saída de {{ sai_dia | brl }}">
+          <span aria-hidden="true">↓ −</span> {{ sai_dia | brl }}
+        </strong>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Lucro Líquido Hoje</span>
+        <strong class="metric-value {{ 'status-pos' if lucro_dia >= 0 else 'status-neg' }}">
+          <span aria-hidden="true">{{ '↑ +' if lucro_dia >= 0 else '↓ −' }}</span> {{ (lucro_dia | abs) | brl }}
+        </strong>
+      </article>
+    </div>
+
+    {% endif %}
+
+    <h2{% if eh_mes_atual %} class="mt-2"{% endif %}>Acumulado em {{ nome_mes }}</h2>
+    <div class="summary-grid">
+      <article class="card metric-card">
+        <span class="metric-label">Entradas no Mês</span>
+        <strong class="metric-value status-pos"><span aria-hidden="true">↑ +</span> {{ ent_mes | brl }}</strong>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Saídas no Mês</span>
+        <strong class="metric-value status-neg"><span aria-hidden="true">↓ −</span> {{ sai_mes | brl }}</strong>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Lucro no Mês</span>
+        <strong class="metric-value {{ 'status-pos' if lucro_mes >= 0 else 'status-neg' }}">
+          <span aria-hidden="true">{{ '↑ +' if lucro_mes >= 0 else '↓ −' }}</span> {{ (lucro_mes | abs) | brl }}
+        </strong>
+      </article>
+    </div>
+
+    <section class="mt-2" aria-labelledby="titulo-ranking">
+      <h2 id="titulo-ranking">Serviços que Dão Mais Retorno ({{ nome_mes }})</h2>
+      <div class="card">
+        {% if ranking %}
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Categoria / Serviço</th>
+                <th scope="col">Atendimentos</th>
+                <th scope="col">Retorno Líquido</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in ranking %}
+              <tr>
+                <td><strong>{{ item['categoria'] }}</strong></td>
+                <td>{{ item['qtd'] }}</td>
+                <td class="status-pos"><strong>+ {{ item['total_liquido'] | brl }}</strong></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p>Nenhuma entrada registrada em {{ nome_mes }}.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="mt-2" aria-labelledby="titulo-perf-locais">
+      <h2 id="titulo-perf-locais">Perfurações por Local ({{ nome_mes }})</h2>
+      <div class="card">
+        {% if perf_locais %}
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Local</th>
+                <th scope="col">Atendimentos</th>
+                <th scope="col">Retorno Líquido</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in perf_locais %}
+              <tr>
+                <td><strong>{{ item['local'] }}</strong></td>
+                <td>{{ item['qtd'] }}</td>
+                <td class="status-pos"><strong>+ {{ item['total_liquido'] | brl }}</strong></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p>Nenhuma perfuração registrada em {{ nome_mes }}.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

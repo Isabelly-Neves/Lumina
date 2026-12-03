@@ -1,0 +1,76 @@
+{# _macros.html: blocos de formulário reaproveitados em "Novo lançamento" e "Editar lançamento".
+   Um macro é como uma função: recebe valores e devolve um trecho de HTML. #}
+
+{% macro campos_item(n, item) %}
+<fieldset class="item-fieldset">
+  <legend>Item / Serviço {{ n }}</legend>
+
+  <div class="form-group">
+    <label for="cat-{{ n }}">Categoria</label>
+    <select id="cat-{{ n }}" name="categoria[]" data-controla-detalhe>
+      <optgroup label="Entradas">
+        {% for c in CATEGORIAS_ENTRADA %}
+        <option value="{{ c }}" {{ 'selected' if item.get('categoria') == c else '' }}>{{ c }}</option>
+        {% endfor %}
+      </optgroup>
+      <optgroup label="Saídas">
+        {% for c in CATEGORIAS_SAIDA %}
+        <option value="{{ c }}" {{ 'selected' if item.get('categoria') == c else '' }}>{{ c }}</option>
+        {% endfor %}
+      </optgroup>
+    </select>
+  </div>
+
+  {# O local só aparece para "Perfuração" (o JavaScript mostra e esconde este grupo) #}
+  <div class="form-group" data-grupo-detalhe>
+    <label for="det-{{ n }}">Local da perfuração</label>
+    <select id="det-{{ n }}" name="detalhe[]">
+      <option value="">Não informar</option>
+      {% for l in LOCAIS_PERFURACAO %}
+      <option value="{{ l }}" {{ 'selected' if item.get('detalhe') == l else '' }}>{{ l }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="desc-{{ n }}">Descrição curta</label>
+    <input type="text" id="desc-{{ n }}" name="descricao[]" maxlength="120"
+           placeholder="Ex.: Hélix + Joia Titânio" value="{{ item.get('descricao', '') }}">
+  </div>
+
+  <div class="form-group">
+    <label for="val-{{ n }}">Valor (R$)</label>
+    <input type="number" id="val-{{ n }}" name="valor[]" step="0.01" min="0" inputmode="decimal"
+           placeholder="0,00" value="{{ item.get('valor', '') }}" required>
+  </div>
+</fieldset>
+{% endmacro %}
+
+
+{% macro campos_pagamento(form) %}
+<div class="form-group">
+  <label for="lanc-pagamento">Forma de pagamento</label>
+  <select id="lanc-pagamento" name="forma_pagamento">
+    {% for f in FORMAS_PAGAMENTO %}
+    <option value="{{ f }}" {{ 'selected' if form.get('forma_pagamento') == f else '' }}>{{ f }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+{# As parcelas só aparecem no cartão de crédito (o JavaScript mostra e esconde este grupo) #}
+<div class="form-group" id="grupo-parcelas">
+  <label for="lanc-parcelas">Parcelas no cartão de crédito</label>
+  <select id="lanc-parcelas" name="parcelas" aria-describedby="dica-parcelas">
+    {% for i in range(1, MAX_PARCELAS + 1) %}
+    <option value="{{ i }}" {{ 'selected' if form.get('parcelas')|string == i|string else '' }}>{{ 'À vista (1x)' if i == 1 else i ~ 'x' }}</option>
+    {% endfor %}
+  </select>
+  <small id="dica-parcelas" class="form-hint">A taxa da maquininha muda conforme o número de parcelas. Informe abaixo a taxa cobrada.</small>
+</div>
+
+<div class="form-group">
+  <label for="lanc-taxa">Taxa da maquininha (% — apenas para entradas no cartão)</label>
+  <input type="number" id="lanc-taxa" name="taxa_percentual" step="0.01" min="0" max="30" inputmode="decimal"
+         value="{{ form.get('taxa_percentual', 0) }}">
+</div>
+{% endmacro %}

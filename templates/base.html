@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-contrast="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Lumina — Controle Financeiro{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand-logo" aria-label="Lumina - Página inicial">
+        <span class="brand-monogram" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <strong>Lumina</strong>
+          <small>Controle Financeiro</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          {% if session.get('usuario_id') %}
+            <li><a href="{{ url_for('painel') }}">Resumo</a></li>
+            <li><a href="{{ url_for('lancamentos') }}">Lançamentos</a></li>
+            <li><a href="{{ url_for('novo_lancamento') }}" class="btn btn-primary btn-sm">+ Lançar</a></li>
+            <li><a href="{{ url_for('logout') }}">Sair</a></li>
+          {% else %}
+            <li><a href="{{ url_for('index') }}#recursos">Recursos</a></li>
+            <li><a href="{{ url_for('index') }}#telas">Telas</a></li>
+            <li><a href="{{ url_for('index') }}#contato">Contato</a></li>
+            <li><a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Entrar</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+
+      <button type="button"
+              id="btn-toggle-a11y"
+              class="btn btn-outline btn-sm"
+              aria-expanded="false"
+              aria-controls="painel-acessibilidade">
+        Acessibilidade
+      </button>
+    </div>
+
+    <aside id="painel-acessibilidade"
+           class="a11y-panel"
+           aria-label="Opções de acessibilidade"
+           hidden>
+      <div class="container a11y-controls">
+        <div class="a11y-group">
+          <span class="a11y-label">Tema:</span>
+          <button type="button" id="btn-tema" class="btn btn-outline btn-sm" aria-pressed="false">
+            Modo Escuro
+          </button>
+        </div>
+
+        <div class="a11y-group" role="group" aria-label="Tamanho do texto">
+          <span class="a11y-label">Fonte:</span>
+          <button type="button" id="btn-font-dec" class="btn btn-outline btn-sm" aria-label="Diminuir fonte">A−</button>
+          <span id="font-size-status" aria-live="polite">100%</span>
+          <button type="button" id="btn-font-inc" class="btn btn-outline btn-sm" aria-label="Aumentar fonte">A+</button>
+        </div>
+
+        <div class="a11y-group">
+          <button type="button" id="btn-alto-contraste" class="btn btn-outline btn-sm" aria-pressed="false">
+            Alto Contraste
+          </button>
+          <button type="button" id="btn-reset-a11y" class="btn btn-outline btn-sm">
+            Padrão
+          </button>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  {% if session.get('is_demo') %}
+  <div class="demo-banner" role="status">
+    <div class="container">
+      Modo Demonstração ativo — exibindo dados financeiros fictícios para avaliação.
+    </div>
+  </div>
+  {% endif %}
+
+  <main id="conteudo-principal" tabindex="-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flash-container" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Lumina 
+        </strong> — Gestão Financeira
+      </div>
+      <div class="footer-meta">
+        <p>Projeto Final de Desenvolvimento de Interfaces — CEUB (2/2026)</p>
+        <p>Desenvolvido por Isabelly Cristina Neves da Costa</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

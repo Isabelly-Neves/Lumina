@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campos_item, campos_pagamento with context %}
+{% block title %}Editar Lançamento — Lumina{% endblock %}
+
+{% block content %}
+<section class="section-block" aria-labelledby="titulo-editar">
+  <div class="container contact-wrapper">
+    <header class="section-header">
+      <h1 id="titulo-editar">Editar lançamento</h1>
+      <p>Corrija os dados e salve. O valor líquido é recalculado automaticamente com a taxa informada.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('editar_lancamento', lid=lid) }}" class="card form-card">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="lanc-tipo">Tipo de movimentação</label>
+        <select id="lanc-tipo" name="tipo">
+          <option value="entrada" {{ 'selected' if form.get('tipo') != 'saida' else '' }}>↑ Entrada (Atendimento / Venda)</option>
+          <option value="saida" {{ 'selected' if form.get('tipo') == 'saida' else '' }}>↓ Saída (Despesa / Compra / Comissão)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="lanc-data">Data</label>
+        <input type="date" id="lanc-data" name="data" value="{{ form.get('data', '') }}" required>
+      </div>
+
+      {{ campos_item(1, item) }}
+
+      {{ campos_pagamento(form) }}
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="{{ url_for('lancamentos') }}" class="btn btn-outline">Cancelar</a>
+        <a href="{{ url_for('excluir_lancamento', lid=lid) }}" class="btn btn-danger">Apagar este lançamento</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
